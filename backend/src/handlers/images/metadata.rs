@@ -11,6 +11,7 @@ use crate::error::Result;
 use crate::middlewares::AuthUser;
 use crate::repository::albums::{self, ImageAlbum};
 use crate::repository::files::{ReferrerViews, find_referrer_views};
+use crate::repository::source_urls;
 use crate::services::files::{self, image_url, preview_url};
 use crate::storage::Preview;
 
@@ -63,6 +64,9 @@ pub struct MetadataResponse {
     pub expires_at: Option<String>,
     /// Every album the image is in, whoever owns it, the caller's first.
     pub albums: Vec<ImageAlbum>,
+    /// Links the image was rehosted from, oldest first: all of them for an
+    /// admin, the caller's own otherwise, as links may hold secrets.
+    pub source_urls: Vec<String>,
 }
 
 #[utoipa::path(
@@ -86,6 +90,8 @@ pub async fn metadata(
     let row = files::get_metadata(pool.get_ref(), &id.into_inner(), user.is_admin).await?;
     let referrers = find_referrer_views(pool.get_ref(), &row.id).await?;
     let albums = albums::for_file(pool.get_ref(), &row.id, user.user_id).await?;
+    let source_urls =
+        source_urls::for_file(pool.get_ref(), &row.id, user.user_id, user.is_admin).await?;
     let public_url = &config.server.public_url;
     Ok(HttpResponse::Ok().json(MetadataResponse {
         url: image_url(public_url, &row.id, &row.ext),
@@ -124,6 +130,7 @@ pub async fn metadata(
         thumbnail_views: row.thumbnail_views,
         referrers,
         albums,
+        source_urls,
         uploader_username: row.uploader_username,
         created_at: row.created_at,
     }))

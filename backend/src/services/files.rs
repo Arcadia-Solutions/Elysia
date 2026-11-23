@@ -9,6 +9,7 @@ use uuid::Uuid;
 
 use crate::error::{Error, Result};
 use crate::repository::files::{self, NewFile};
+use crate::repository::source_urls;
 use crate::repository::users;
 use crate::services::image::{self, TargetFormat};
 use crate::services::paginate;
@@ -295,8 +296,9 @@ fn is_public_ip(ip: std::net::IpAddr) -> bool {
 }
 
 /// Fetch an image from `url` and store it, sharing the multipart upload's
-/// validation. `original_name` defaults to the URL's last path segment. Returns
-/// a `BadRequest` when the URL cannot be fetched, and the usual
+/// validation, and record `url` as a source of the stored file, also on a dedup
+/// hit. `original_name` defaults to the URL's last path segment. Returns a
+/// `BadRequest` when the URL cannot be fetched, and the usual
 /// `UnsupportedMediaType` when the fetched bytes are not a supported image.
 #[expect(clippy::too_many_arguments)]
 pub async fn store_from_url(
@@ -318,7 +320,7 @@ pub async fn store_from_url(
             .filter(|s| !s.is_empty())
     });
 
-    store_upload(
+    let stored = store_upload(
         pool,
         storage,
         settings,
@@ -329,7 +331,9 @@ pub async fn store_from_url(
         uploaded_by_user_id,
         api_key_id,
     )
-    .await
+    .await?;
+    source_urls::record(pool, &stored.id, url, uploaded_by_user_id).await?;
+    Ok(stored)
 }
 
 /// Download `url` to a temp file, rejecting it once it exceeds the size limit.

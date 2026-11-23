@@ -7,6 +7,16 @@
           <dt>{{ $t('image.name') }}</dt>
           <dd>{{ meta.original_name }}</dd>
         </template>
+        <template v-if="meta.source_urls.length">
+          <dt>{{ $t('image.source_urls') }}</dt>
+          <dd>
+            <ul class="list">
+              <li v-for="url in meta.source_urls" :key="url">
+                <a :href="url" target="_blank" rel="noopener noreferrer">{{ url }}</a>
+              </li>
+            </ul>
+          </dd>
+        </template>
         <dt>{{ $t('image.uploaded_by') }}</dt>
         <dd>{{ meta.uploader_username }}</dd>
         <dt>{{ $t('image.uploaded_at') }}</dt>

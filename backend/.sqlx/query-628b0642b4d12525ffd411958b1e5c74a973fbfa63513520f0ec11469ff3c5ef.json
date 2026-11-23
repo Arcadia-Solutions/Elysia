@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into file_source_urls (file_id, url, user_id) values ($1, $2, $3)\n         on conflict do nothing",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "628b0642b4d12525ffd411958b1e5c74a973fbfa63513520f0ec11469ff3c5ef"
+}

@@ -5,6 +5,7 @@ pub mod files;
 pub mod reports;
 pub mod sessions;
 pub mod settings;
+pub mod source_urls;
 pub mod stats;
 pub mod users;
 

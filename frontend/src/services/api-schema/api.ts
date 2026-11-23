@@ -681,6 +681,10 @@ export interface MetadataResponse {
     'referrers': Array<ReferrerViews>;
     'size': number;
     /**
+     * Links the image was rehosted from, oldest first: all of them for an admin, the caller\'s own otherwise, as links may hold secrets.
+     */
+    'source_urls': Array<string>;
+    /**
      * Times the thumbnail was served from `/t/`.
      */
     'thumbnail_views': number;

@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select url from file_source_urls\n         where file_id = $1 and ($3 or user_id = $2)\n         order by created_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "file_source_urls",
+            "name": "url"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Uuid",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "6706f333f07a005a98aa8e8a88eae8f2c11a4c976fd6a69cae0b0eecc14d0477"
+}

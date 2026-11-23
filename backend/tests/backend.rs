@@ -353,6 +353,16 @@ async fn identical_uploads_are_deduplicated(pool: PgPool) {
     .unwrap();
     assert!(second.existed);
     assert_eq!(first.id, second.id);
+    // Both links are kept, the dedup hit's included.
+    let sources = elysia::repository::source_urls::for_file(&pool, &first.id, uploader, false)
+        .await
+        .unwrap();
+    assert_eq!(sources.len(), 2);
+    let stranger = test_user(&pool, "stranger").await.0.id;
+    let hidden = elysia::repository::source_urls::for_file(&pool, &first.id, stranger, false)
+        .await
+        .unwrap();
+    assert!(hidden.is_empty());
 
     let stored: Vec<_> = std::fs::read_dir(&dir)
         .unwrap()

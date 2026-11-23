@@ -422,6 +422,7 @@ test.describe('rehost from a URL', () => {
     await view(page, id)
     await expect(metaValue(page, 'Dimensions')).toHaveText('272 × 92')
     await expect(metaValue(page, 'Processing')).toContainText('Converted from PNG to WEBP')
+    await expect(metaValue(page, 'Rehosted from')).toHaveText('https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png')
   })
 
   test('picking a file hides the URL field', async ({ page }) => {
