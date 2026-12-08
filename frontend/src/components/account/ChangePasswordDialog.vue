@@ -72,6 +72,9 @@ const handleChange = () => {
       visible.value = false
       showToast(t('account.success'), 'success')
     })
+    .catch((err) => {
+      error.value = err?.response?.data?.error ?? t('account.failed')
+    })
     .finally(() => {
       loading.value = false
     })
