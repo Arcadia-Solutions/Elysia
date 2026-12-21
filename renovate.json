@@ -2,7 +2,6 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "automerge": false,
-  "schedule": ["before 6am on friday"],
   "customManagers": [
     {
       "customType": "regex",
