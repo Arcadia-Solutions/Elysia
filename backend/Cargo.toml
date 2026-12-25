@@ -17,7 +17,7 @@ needless_pass_by_value = "warn"
 
 [dependencies]
 actix-web = { version = "4", default-features = false, features = ["macros", "compress-brotli", "compress-gzip", "compress-zstd", "cookies", "unicode", "compat"] }
-actix-multipart = "0.7"
+actix-multipart = "0.8"
 actix-cors = "0.7"
 actix-files = "0.7"
 sqlx = { version = "0.9", features = ["runtime-tokio", "any", "postgres", "mysql", "uuid"] }
@@ -27,34 +27,34 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["full"] }
 thiserror = "2"
-nanoid = "0.4"
-infer = "0.16"
-imagesize = "0.13"
-config = "0.14"
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+nanoid = "0.5"
+infer = "0.22"
+imagesize = "0.15"
+config = "0.15"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-tls", "json"] }
 tempfile = "3"
 futures-util = "0.3"
-sha2 = "0.10"
+sha2 = "0.11"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "avif-native"] }
-img-parts = "0.3"
+img-parts = "0.4"
 webp = "0.3"
 ravif = "0.13"
 rgb = "0.8"
-jpegxl-rs = { version = "0.11", features = ["vendored"] }
-argon2 = "0.5"
-base64 = "0.22"
+jpegxl-rs = { version = "0.17", features = ["vendored"] }
+argon2 = "0.6"
+base64 = "0.23"
 url = "2"
-rand_core = { version = "0.6", features = ["getrandom"] }
+rand_core = { version = "0.10", features = ["getrandom"] }
 jsonwebtoken = { version = "10", features = ["rust_crypto"] }
 uuid = { version = "1", features = ["v4", "serde"] }
 tracing = "0.1"
 tracing-actix-web = "0.7"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
-tracing-opentelemetry = "0.33"
-opentelemetry = "0.32"
-opentelemetry_sdk = { version = "0.32", features = ["rt-tokio"] }
-opentelemetry-otlp = { version = "0.32", features = ["grpc-tonic", "trace", "logs", "metrics"] }
-opentelemetry-appender-tracing = "0.32"
+tracing-opentelemetry = "0.34"
+opentelemetry = "0.33"
+opentelemetry_sdk = { version = "0.33", features = ["rt-tokio"] }
+opentelemetry-otlp = { version = "0.33", features = ["grpc-tonic", "trace", "logs", "metrics"] }
+opentelemetry-appender-tracing = "0.33"
 governor = "0.10.4"
 ipnet = { version = "2.12.2", features = ["serde"] }
 rustix = { version = "1", features = ["fs"] }
