@@ -1,4 +1,4 @@
-FROM rust:1.95-trixie AS chef
+FROM rust:1.101-trixie AS chef
 # cmake and nasm build the vendored JPEG XL and AVIF encoders, libdav1d decodes AVIF (needs >= 1.3)
 RUN apt-get update && apt-get install -y cmake nasm pkg-config libdav1d-dev && rm -rf /var/lib/apt/lists/*
 RUN cargo install cargo-chef --locked
